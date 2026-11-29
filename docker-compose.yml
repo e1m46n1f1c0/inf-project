@@ -12,16 +12,20 @@ services:
 
     networks:
       - private-network
+      - global-transit-network
     labels:
       - "traefik.enable=true"
-      - "traefik.tier=internal"
-      - "traefik.http.routers.${DEPLOY_ENV:-prod}-${SERVICE_NAME:-acl-server}.rule=Host(`${SERVICE_HOST:-login.ideasfarm.local}`)"
-      - "traefik.http.routers.${DEPLOY_ENV:-prod}-${SERVICE_NAME:-acl-server}.entrypoints=web,websecure"
-      - "traefik.http.routers.${DEPLOY_ENV:-prod}-${SERVICE_NAME:-acl-server}.tls=true"
-      - "traefik.http.services.${DEPLOY_ENV:-prod}-${SERVICE_NAME:-acl-server}.loadbalancer.server.port=80"
-      - "traefik.http.routers.${DEPLOY_ENV:-prod}-${SERVICE_NAME:-acl-server}.tls.certresolver=${CERT_RESOLVER:-letsencrypt}"
+      - "traefik.tier=${TRAEFIK_TIER:-global}"
+      - "traefik.docker.network=${TRAEFIK_DOCKER_NETWORK:-global-transit-network}"
+      - "traefik.http.routers.${TRAEFIK_ROUTER:-${DEPLOY_ENV:-prod}-${SERVICE_NAME:-acl-server}}.rule=Host(`${SERVICE_HOST:-login.ideasfarm.local}`)"
+      - "traefik.http.routers.${TRAEFIK_ROUTER:-${DEPLOY_ENV:-prod}-${SERVICE_NAME:-acl-server}}.entrypoints=websecure"
+      - "traefik.http.routers.${TRAEFIK_ROUTER:-${DEPLOY_ENV:-prod}-${SERVICE_NAME:-acl-server}}.tls=true"
+      - "traefik.http.services.${TRAEFIK_ROUTER:-${DEPLOY_ENV:-prod}-${SERVICE_NAME:-acl-server}}.loadbalancer.server.port=80"
+      - "traefik.http.routers.${TRAEFIK_ROUTER:-${DEPLOY_ENV:-prod}-${SERVICE_NAME:-acl-server}}.tls.certresolver=${CERT_RESOLVER:-local-acme}"
 
 networks:
   private-network:
     external: true
     name: private-network-${INFINYTI_NETWORK:-ideasfarm}
+  global-transit-network:
+    external: true
