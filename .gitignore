@@ -13,8 +13,3 @@ docker-compose.mount.yml
 # Exclude independent docker-php-app repo
 docker-php-app/
 .devcontainer/
-
-# Código de las apps y del framework: se descarga según setup/repos.yml y no se versiona aquí
-src/*
-!src/.gitkeep
-.gitmodules
