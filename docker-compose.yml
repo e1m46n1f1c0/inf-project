@@ -1,6 +1,6 @@
 services:
   app:
-    image: alvalab/infinyti:8.4-ubuntu
+    image: alvalab/infinyti:8.5-ubuntu
     container_name: ${CONTAINER_NAME:-ideasfarm-acl-server-prod}
     restart: unless-stopped
     volumes:
